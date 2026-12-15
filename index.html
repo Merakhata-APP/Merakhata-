@@ -1,0 +1,1033 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>मेरा खाता (Mera Khata)</title>
+  <style>
+    :root {
+      --primary: #15803d;
+      --primary-dark: #166534;
+      --primary-light: #dcfce7;
+      --danger: #dc2626;
+      --danger-light: #fee2e2;
+      --bg: #f3f6f4;
+      --card: #ffffff;
+      --text: #111827;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Devanagari", sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 112px;
+      line-height: 1.45;
+    }
+
+    .app-header {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: #fff;
+      padding: 16px 16px 68px;
+      border-bottom-left-radius: 24px;
+      border-bottom-right-radius: 24px;
+    }
+
+    .header-top {
+      max-width: 680px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.18);
+      display: grid;
+      place-items: center;
+      font-size: 22px;
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      opacity: 0.9;
+    }
+
+    .brand-title {
+      font-size: 20px;
+      font-weight: 700;
+    }
+
+    .icon-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      border: none;
+      background: rgba(255, 255, 255, 0.18);
+      color: #fff;
+      font-size: 18px;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+
+    .container {
+      max-width: 680px;
+      margin: -48px auto 0;
+      padding: 0 14px;
+    }
+
+    .summary-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+    }
+
+    .summary-main {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .summary-label {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .summary-amount {
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--primary-dark);
+    }
+
+    .summary-badge {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      display: grid;
+      place-items: center;
+      font-size: 20px;
+      font-weight: 700;
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      padding-top: 12px;
+    }
+
+    .mini-stat {
+      background: #f9fafb;
+      border-radius: 10px;
+      padding: 10px 12px;
+      border: 1px solid #f0f2f5;
+    }
+
+    .mini-stat-label {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .mini-stat-val {
+      font-size: 16px;
+      font-weight: 700;
+      margin-top: 2px;
+      color: var(--text);
+    }
+
+    .quick-backup-bar {
+      margin-top: 12px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .search-box {
+      margin-top: 12px;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      font-size: 15px;
+      outline: none;
+    }
+
+    .search-input:focus {
+      border-color: var(--primary);
+    }
+
+    .section-title {
+      margin: 16px 2px 10px;
+      font-size: 15px;
+      font-weight: 700;
+      color: #374151;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .customer-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .customer-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 14px;
+      border: 1px solid var(--border);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+    }
+
+    .customer-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .avatar {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      font-weight: 700;
+      font-size: 17px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .customer-name {
+      font-size: 16px;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .customer-meta {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .customer-right {
+      text-align: right;
+      flex-shrink: 0;
+    }
+
+    .bal-amt {
+      font-size: 16px;
+      font-weight: 800;
+    }
+
+    .bal-due {
+      color: var(--danger);
+    }
+
+    .bal-clear {
+      color: var(--primary);
+    }
+
+    .bal-sub {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .fab-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-top: 1px solid var(--border);
+      padding: 10px 14px;
+      z-index: 20;
+    }
+
+    .fab-inner {
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 12px;
+      padding: 12px 16px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-secondary {
+      background: #ffffff;
+      color: var(--text);
+      border: 1px solid var(--border);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
+    }
+
+    .btn-danger-outline {
+      background: var(--danger-light);
+      color: var(--danger);
+    }
+
+    .btn-sm {
+      padding: 10px 12px;
+      font-size: 13px;
+      border-radius: 11px;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.48);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 50;
+    }
+
+    .modal-backdrop.show {
+      display: flex;
+    }
+
+    .modal-sheet {
+      background: var(--card);
+      width: 100%;
+      max-width: 680px;
+      max-height: 90vh;
+      overflow-y: auto;
+      border-top-left-radius: 22px;
+      border-top-right-radius: 22px;
+      padding: 18px 16px 28px;
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .modal-title {
+      font-size: 18px;
+      font-weight: 800;
+    }
+
+    .close-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: none;
+      background: #f3f4f6;
+      font-size: 18px;
+      cursor: pointer;
+    }
+
+    .form-group {
+      margin-bottom: 12px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 5px;
+      color: #374151;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: 10px;
+      border: 1px solid #d1d5db;
+      font-size: 15px;
+    }
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: #f9fafb;
+      padding: 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      margin-bottom: 14px;
+    }
+
+    .toggle-desc {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 48px;
+      height: 26px;
+      flex-shrink: 0;
+    }
+
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      inset: 0;
+      background-color: #cbd5e1;
+      transition: 0.2s;
+      border-radius: 26px;
+    }
+
+    .slider:before {
+      position: absolute;
+      content: "";
+      height: 20px;
+      width: 20px;
+      left: 3px;
+      bottom: 3px;
+      background-color: white;
+      transition: 0.2s;
+      border-radius: 50%;
+    }
+
+    input:checked + .slider {
+      background-color: var(--primary);
+    }
+
+    input:checked + .slider:before {
+      transform: translateX(22px);
+    }
+
+    .footer-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    .link-btn {
+      background: none;
+      border: none;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .txn-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin: 12px 0;
+    }
+
+    .txn-list {
+      margin-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .txn-item {
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 14px;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 28px 16px;
+      color: var(--muted);
+      background: var(--card);
+      border-radius: var(--radius);
+      border: 1px dashed #d1d5db;
+    }
+  </style>
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-top">
+      <div class="brand-wrap">
+        <div class="brand-icon">📒</div>
+        <div>
+          <div class="brand-sub">मेरा खाता</div>
+          <div class="brand-title" id="shopNameDisplay">मेरी दुकान</div>
+        </div>
+      </div>
+      <button class="icon-btn" id="openSettingsBtn" title="सेटिंग्स">⚙️</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="summary-card">
+      <div class="summary-main">
+        <div>
+          <div class="summary-label">कुल लेना है (कुल बकाया)</div>
+          <div class="summary-amount" id="totalReceivable">₹0</div>
+        </div>
+        <div class="summary-badge">₹</div>
+      </div>
+      <div class="summary-grid">
+        <div class="mini-stat">
+          <div class="mini-stat-label">आज की वसूली</div>
+          <div class="mini-stat-val" id="todayCollection">₹0</div>
+        </div>
+        <div class="mini-stat">
+          <div class="mini-stat-label">कुल ग्राहक</div>
+          <div class="mini-stat-val" id="totalCustomers">0 ग्राहक</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="quick-backup-bar">
+      <button type="button" class="btn btn-secondary btn-sm" id="quickBackupBtn">⬇️ बैकअप डाउनलोड</button>
+      <button type="button" class="btn btn-secondary btn-sm" id="quickRestoreBtn">⬆️ बैकअप रिस्टोर</button>
+    </div>
+    <input type="file" id="restoreFileInput" accept=".json,application/json" style="display: none;" />
+
+    <div class="search-box">
+      <input type="text" id="searchInput" class="search-input" placeholder="🔍 ग्राहक का नाम या मोबाइल खोजें..." />
+    </div>
+
+    <div class="section-title">
+      <span>ग्राहकों की सूची</span>
+      <span id="lastBackupLabel" style="font-size: 12px; color: var(--muted);">बैकअप: नहीं</span>
+    </div>
+
+    <div id="customerList" class="customer-list"></div>
+  </main>
+
+  <div class="fab-bar">
+    <div class="fab-inner">
+      <button class="btn btn-primary" id="openAddCustomerBtn">+ नया ग्राहक जोड़ें</button>
+    </div>
+  </div>
+
+  <!-- Settings Modal -->
+  <div class="modal-backdrop" id="settingsModal">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <div class="modal-title">ऐप सेटिंग्स</div>
+        <button class="close-btn" data-close="settingsModal">✕</button>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="shopNameInput">आपकी दुकान का नाम</label>
+        <input type="text" id="shopNameInput" class="form-control" placeholder="दुकान का नाम लिखें" />
+      </div>
+
+      <div class="toggle-row">
+        <div>
+          <div style="font-size: 14px; font-weight: 700;">WhatsApp मैसेज विकल्प</div>
+          <div class="toggle-desc">उधारी सेव करने के बाद WhatsApp पर मैसेज भेजने का विकल्प दिखाएं</div>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="whatsappToggle" />
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <div class="quick-backup-bar" style="margin-top: 0; margin-bottom: 14px;">
+        <button type="button" class="btn btn-secondary btn-sm" id="modalBackupBtn">⬇️ बैकअप डाउनलोड</button>
+        <button type="button" class="btn btn-secondary btn-sm" id="modalRestoreBtn">⬆️ बैकअप रिस्टोर</button>
+      </div>
+
+      <button type="button" class="btn btn-primary" id="saveSettingsBtn">सेटिंग्स सेव करें</button>
+
+      <div class="footer-actions">
+        <button type="button" class="link-btn" style="color: var(--muted);" id="resetDemoBtn">डेमो डेटा रीसेट करें</button>
+        <button type="button" class="link-btn" style="color: var(--danger);" id="restoreInitialBtn">शुरुआती डेटा वापस लाएं</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add Customer Modal -->
+  <div class="modal-backdrop" id="addCustomerModal">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <div class="modal-title">नया ग्राहक जोड़ें</div>
+        <button class="close-btn" data-close="addCustomerModal">✕</button>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="custNameInput">ग्राहक का नाम *</label>
+        <input type="text" id="custNameInput" class="form-control" placeholder="जैसे: रमेश कुमार" />
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="custPhoneInput">मोबाइल नंबर (वैकल्पिक)</label>
+        <input type="tel" id="custPhoneInput" class="form-control" placeholder="10 अंकों का नंबर" />
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="custOpeningInput">शुरुआती बकाया (₹)</label>
+        <input type="number" id="custOpeningInput" class="form-control" placeholder="0" min="0" />
+      </div>
+      <button type="button" class="btn btn-primary" id="saveCustomerBtn">ग्राहक सेव करें</button>
+    </div>
+  </div>
+
+  <!-- Customer Detail & Entry Modal -->
+  <div class="modal-backdrop" id="customerDetailModal">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <div>
+          <div class="modal-title" id="detailCustName">ग्राहक</div>
+          <div style="font-size: 13px; color: var(--muted);" id="detailCustPhone"></div>
+        </div>
+        <button class="close-btn" data-close="customerDetailModal">✕</button>
+      </div>
+
+      <div class="mini-stat" style="margin-bottom: 12px;">
+        <div class="mini-stat-label">वर्तमान बकाया</div>
+        <div class="mini-stat-val" id="detailCustBalance" style="font-size: 20px;">₹0</div>
+      </div>
+
+      <div class="txn-actions">
+        <button type="button" class="btn btn-danger-outline btn-sm" id="addCreditBtn">+ उधार दिया</button>
+        <button type="button" class="btn btn-primary btn-sm" id="addPaymentBtn">- जमा लिया</button>
+      </div>
+
+      <div id="entryFormBox" style="display: none; background: #f9fafb; padding: 12px; border-radius: 12px; border: 1px solid var(--border); margin-bottom: 12px;">
+        <div id="entryTypeLabel" style="font-weight: 700; margin-bottom: 8px;"></div>
+        <div class="form-group">
+          <input type="number" id="entryAmountInput" class="form-control" placeholder="रकम (₹)" min="1" />
+        </div>
+        <div class="form-group">
+          <input type="text" id="entryNoteInput" class="form-control" placeholder="विवरण (जैसे: राशन, नकद जमा)" />
+        </div>
+        <button type="button" class="btn btn-primary btn-sm" id="saveEntryBtn">एंट्री सेव करें</button>
+      </div>
+
+      <button type="button" class="btn btn-secondary btn-sm" id="whatsappShareBtn" style="margin-bottom: 10px;">
+        💬 WhatsApp पर हिसाब भेजें
+      </button>
+
+      <div class="section-title" style="margin-top: 6px;">
+        <span>लेन-देन हिस्ट्री</span>
+      </div>
+      <div id="txnList" class="txn-list"></div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "mera_khata_data_v1";
+
+    const initialData = {
+      shopName: "मेरी दुकान",
+      whatsappEnabled: true,
+      lastBackupAt: null,
+      customers: [
+        {
+          id: "c1",
+          name: "रमेश शर्मा",
+          phone: "9876543210",
+          balance: 1450,
+          transactions: [
+            { id: "t1", type: "credit", amount: 1450, note: "शुरुआती बकाया", date: new Date().toISOString() }
+          ]
+        },
+        {
+          id: "c2",
+          name: "सुनीता देवी",
+          phone: "9876543211",
+          balance: 1000,
+          transactions: [
+            { id: "t2", type: "credit", amount: 1800, note: "किराना सामान", date: new Date().toISOString() },
+            { id: "t3", type: "payment", amount: 800, note: "नकद जमा", date: new Date().toISOString() }
+          ]
+        },
+        {
+          id: "c3",
+          name: "अमित वर्मा",
+          phone: "9876543212",
+          balance: 800,
+          transactions: [
+            { id: "t4", type: "credit", amount: 800, note: "उधार सामान", date: new Date().toISOString() }
+          ]
+        }
+      ]
+    };
+
+    let state = loadState();
+    let activeCustomerId = null;
+    let activeEntryType = "credit";
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) {
+          const clone = JSON.parse(JSON.stringify(initialData));
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(clone));
+          return clone;
+        }
+        return JSON.parse(raw);
+      } catch (e) {
+        return JSON.parse(JSON.stringify(initialData));
+      }
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      render();
+    }
+
+    function formatRupees(num) {
+      return "₹" + Number(num || 0).toLocaleString("en-IN");
+    }
+
+    function isToday(isoStr) {
+      if (!isoStr) return false;
+      const d = new Date(isoStr);
+      const now = new Date();
+      return d.getDate() === now.getDate() &&
+        d.getMonth() === now.getMonth() &&
+        d.getFullYear() === now.getFullYear();
+    }
+
+    function render() {
+      document.getElementById("shopNameDisplay").textContent = state.shopName || "मेरी दुकान";
+
+      const totalReceivable = state.customers.reduce((sum, c) => sum + Math.max(0, Number(c.balance || 0)), 0);
+      let todayCollection = 0;
+      state.customers.forEach(c => {
+        (c.transactions || []).forEach(t => {
+          if (t.type === "payment" && isToday(t.date)) {
+            todayCollection += Number(t.amount || 0);
+          }
+        });
+      });
+
+      document.getElementById("totalReceivable").textContent = formatRupees(totalReceivable);
+      document.getElementById("todayCollection").textContent = formatRupees(todayCollection);
+      document.getElementById("totalCustomers").textContent = `${state.customers.length} ग्राहक`;
+      document.getElementById("lastBackupLabel").textContent = state.lastBackupAt
+        ? `बैकअप: ${state.lastBackupAt}`
+        : "बैकअप: नहीं";
+
+      const query = (document.getElementById("searchInput").value || "").trim().toLowerCase();
+      const filtered = state.customers.filter(c =>
+        c.name.toLowerCase().includes(query) || (c.phone || "").includes(query)
+      );
+
+      const listEl = document.getElementById("customerList");
+      if (filtered.length === 0) {
+        listEl.innerHTML = `<div class="empty-state">कोई ग्राहक नहीं मिला। नीचे <b>+ नया ग्राहक जोड़ें</b> दबाएं।</div>`;
+        return;
+      }
+
+      listEl.innerHTML = filtered.map(c => {
+        const bal = Number(c.balance || 0);
+        const firstChar = (c.name || "ग").trim().charAt(0).toUpperCase();
+        return `
+          <div class="customer-card" onclick="openCustomerDetail('${c.id}')">
+            <div class="customer-left">
+              <div class="avatar">${firstChar}</div>
+              <div>
+                <div class="customer-name">${escapeHtml(c.name)}</div>
+                <div class="customer-meta">${c.phone ? escapeHtml(c.phone) : "फ़ोन नंबर नहीं"}</div>
+              </div>
+            </div>
+            <div class="customer-right">
+              <div class="bal-amt ${bal > 0 ? "bal-due" : "bal-clear"}">${formatRupees(bal)}</div>
+              <div class="bal-sub">${bal > 0 ? "लेना है" : "हिसाब बराबर"}</div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, s => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[s]));
+    }
+
+    function openModal(id) {
+      document.getElementById(id).classList.add("show");
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove("show");
+    }
+
+    document.querySelectorAll("[data-close]").forEach(btn => {
+      btn.addEventListener("click", () => closeModal(btn.getAttribute("data-close")));
+    });
+
+    document.getElementById("openSettingsBtn").addEventListener("click", () => {
+      document.getElementById("shopNameInput").value = state.shopName || "";
+      document.getElementById("whatsappToggle").checked = Boolean(state.whatsappEnabled);
+      openModal("settingsModal");
+    });
+
+    document.getElementById("saveSettingsBtn").addEventListener("click", () => {
+      const name = document.getElementById("shopNameInput").value.trim();
+      state.shopName = name || "मेरी दुकान";
+      state.whatsappEnabled = document.getElementById("whatsappToggle").checked;
+      saveState();
+      closeModal("settingsModal");
+    });
+
+    function downloadBackup() {
+      const now = new Date();
+      const dateStr = now.toISOString().slice(0, 10);
+      const timeStr = now.toLocaleTimeString("hi-IN", { hour: "2-digit", minute: "2-digit" });
+      state.lastBackupAt = `${dateStr} ${timeStr}`;
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `mera_khata_backup_${dateStr}.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      render();
+      alert("बैकअप (.json) फ़ाइल डाउनलोड हो गई है।");
+    }
+
+    function triggerRestore() {
+      document.getElementById("restoreFileInput").click();
+    }
+
+    document.getElementById("quickBackupBtn").addEventListener("click", downloadBackup);
+    document.getElementById("modalBackupBtn").addEventListener("click", downloadBackup);
+    document.getElementById("quickRestoreBtn").addEventListener("click", triggerRestore);
+    document.getElementById("modalRestoreBtn").addEventListener("click", triggerRestore);
+
+    document.getElementById("restoreFileInput").addEventListener("change", (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        try {
+          const parsed = JSON.parse(ev.target.result);
+          if (!parsed || !Array.isArray(parsed.customers)) {
+            alert("यह वैध बैकअप (.json) फ़ाइल नहीं है।");
+            return;
+          }
+          if (!confirm("क्या आप इस बैकअप फ़ाइल से डेटा रिस्टोर करना चाहते हैं? मौजूदा डेटा बदल जाएगा।")) {
+            return;
+          }
+          state = {
+            shopName: parsed.shopName || "मेरी दुकान",
+            whatsappEnabled: parsed.whatsappEnabled !== false,
+            lastBackupAt: parsed.lastBackupAt || new Date().toISOString().slice(0, 10),
+            customers: parsed.customers
+          };
+          saveState();
+          closeModal("settingsModal");
+          alert("बैकअप सफलतापूर्वक रिस्टोर हो गया है।");
+        } catch (err) {
+          alert("फ़ाइल पढ़ने में त्रुटि आई है। कृपया सही .json बैकअप फ़ाइल चुनें।");
+        } finally {
+          e.target.value = "";
+        }
+      };
+      reader.readAsText(file);
+    });
+
+    document.getElementById("resetDemoBtn").addEventListener("click", () => {
+      if (!confirm("क्या आप डेमो डेटा रीसेट करना चाहते हैं?")) return;
+      state = {
+        shopName: state.shopName || "मेरी दुकान",
+        whatsappEnabled: state.whatsappEnabled,
+        lastBackupAt: state.lastBackupAt,
+        customers: []
+      };
+      saveState();
+      closeModal("settingsModal");
+    });
+
+    document.getElementById("restoreInitialBtn").addEventListener("click", () => {
+      if (!confirm("क्या आप शुरुआती सैंपल डेटा वापस लाना चाहते हैं?")) return;
+      state = JSON.parse(JSON.stringify(initialData));
+      saveState();
+      closeModal("settingsModal");
+    });
+
+    document.getElementById("openAddCustomerBtn").addEventListener("click", () => {
+      document.getElementById("custNameInput").value = "";
+      document.getElementById("custPhoneInput").value = "";
+      document.getElementById("custOpeningInput").value = "";
+      openModal("addCustomerModal");
+    });
+
+    document.getElementById("saveCustomerBtn").addEventListener("click", () => {
+      const name = document.getElementById("custNameInput").value.trim();
+      const phone = document.getElementById("custPhoneInput").value.trim();
+      const opening = Number(document.getElementById("custOpeningInput").value || 0);
+      if (!name) {
+        alert("कृपया ग्राहक का नाम लिखें।");
+        return;
+      }
+      const txns = [];
+      if (opening > 0) {
+        txns.push({
+          id: "t_" + Date.now(),
+          type: "credit",
+          amount: opening,
+          note: "शुरुआती बकाया",
+          date: new Date().toISOString()
+        });
+      }
+      state.customers.unshift({
+        id: "c_" + Date.now(),
+        name,
+        phone,
+        balance: Math.max(0, opening),
+        transactions: txns
+      });
+      saveState();
+      closeModal("addCustomerModal");
+    });
+
+    window.openCustomerDetail = function(id) {
+      activeCustomerId = id;
+      const cust = state.customers.find(c => c.id === id);
+      if (!cust) return;
+      document.getElementById("detailCustName").textContent = cust.name;
+      document.getElementById("detailCustPhone").textContent = cust.phone || "मोबाइल नंबर दर्ज नहीं";
+      document.getElementById("detailCustBalance").textContent = formatRupees(cust.balance);
+      document.getElementById("entryFormBox").style.display = "none";
+      document.getElementById("whatsappShareBtn").style.display = state.whatsappEnabled ? "inline-flex" : "none";
+
+      const txnEl = document.getElementById("txnList");
+      const txns = cust.transactions || [];
+      if (txns.length === 0) {
+        txnEl.innerHTML = `<div class="empty-state">अभी कोई लेन-देन दर्ज नहीं है।</div>`;
+      } else {
+        txnEl.innerHTML = txns.map(t => `
+          <div class="txn-item">
+            <div>
+              <div style="font-weight: 700;">${t.type === "credit" ? "उधार दिया" : "जमा लिया"}</div>
+              <div style="font-size: 12px; color: var(--muted);">${escapeHtml(t.note || "")}</div>
+            </div>
+            <div style="font-weight: 800; color: ${t.type === "credit" ? "var(--danger)" : "var(--primary)"};">
+              ${t.type === "credit" ? "+" : "-"}${formatRupees(t.amount)}
+            </div>
+          </div>
+        `).join("");
+      }
+      openModal("customerDetailModal");
+    };
+
+    function showEntryForm(type) {
+      activeEntryType = type;
+      document.getElementById("entryTypeLabel").textContent = type === "credit" ? "उधार दिया (+)" : "जमा लिया (-)";
+      document.getElementById("entryAmountInput").value = "";
+      document.getElementById("entryNoteInput").value = "";
+      document.getElementById("entryFormBox").style.display = "block";
+    }
+
+    document.getElementById("addCreditBtn").addEventListener("click", () => showEntryForm("credit"));
+    document.getElementById("addPaymentBtn").addEventListener("click", () => showEntryForm("payment"));
+
+    document.getElementById("saveEntryBtn").addEventListener("click", () => {
+      const cust = state.customers.find(c => c.id === activeCustomerId);
+      if (!cust) return;
+      const amt = Number(document.getElementById("entryAmountInput").value || 0);
+      const note = document.getElementById("entryNoteInput").value.trim() || (activeEntryType === "credit" ? "उधार" : "जमा");
+      if (amt <= 0) {
+        alert("कृपया सही रकम लिखें।");
+        return;
+      }
+      cust.transactions = cust.transactions || [];
+      cust.transactions.unshift({
+        id: "t_" + Date.now(),
+        type: activeEntryType,
+        amount: amt,
+        note,
+        date: new Date().toISOString()
+      });
+      if (activeEntryType === "credit") {
+        cust.balance = Number(cust.balance || 0) + amt;
+      } else {
+        cust.balance = Number(cust.balance || 0) - amt;
+      }
+      saveState();
+      openCustomerDetail(cust.id);
+    });
+
+    document.getElementById("whatsappShareBtn").addEventListener("click", () => {
+      const cust = state.customers.find(c => c.id === activeCustomerId);
+      if (!cust) return;
+      const msg = `नमस्ते ${cust.name},
+${state.shopName} में आपका वर्तमान बकाया: ${formatRupees(cust.balance)} है।`;
+      const phoneClean = (cust.phone || "").replace(/\D/g, "");
+      const url = phoneClean
+        ? `https://wa.me/91${phoneClean.slice(-10)}?text=${encodeURIComponent(msg)}`
+        : `https://wa.me/?text=${encodeURIComponent(msg)}`;
+      window.open(url, "_blank");
+    });
+
+    document.getElementById("searchInput").addEventListener("input", render);
+    render();
+  </script>
+</body>
+</html>
