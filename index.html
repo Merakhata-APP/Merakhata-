@@ -321,6 +321,7 @@
     .btn-danger-outline {
       background: var(--danger-light);
       color: var(--danger);
+      border: 1px solid #fecaca;
     }
 
     .btn-sm {
@@ -665,6 +666,10 @@
         💬 WhatsApp पर हिसाब भेजें
       </button>
 
+      <button type="button" class="btn btn-danger-outline btn-sm" id="deleteCustomerBtn" style="display: none; margin-bottom: 12px;">
+        🗑️ खाता हटाएं (हिसाब चुकता)
+      </button>
+
       <div class="section-title" style="margin-top: 6px;">
         <span>लेन-देन हिस्ट्री</span>
       </div>
@@ -957,6 +962,10 @@
       document.getElementById("entryFormBox").style.display = "none";
       document.getElementById("whatsappShareBtn").style.display = state.whatsappEnabled ? "inline-flex" : "none";
 
+      // केवल तभी डिलीट बटन दिखाएं जब बकाया 0 हो
+      const deleteBtn = document.getElementById("deleteCustomerBtn");
+      deleteBtn.style.display = Number(cust.balance || 0) === 0 ? "inline-flex" : "none";
+
       const txnEl = document.getElementById("txnList");
       const txns = cust.transactions || [];
       if (txns.length === 0) {
@@ -976,6 +985,25 @@
       }
       openModal("customerDetailModal");
     };
+
+    document.getElementById("deleteCustomerBtn").addEventListener("click", () => {
+      const idx = state.customers.findIndex(c => c.id === activeCustomerId);
+      if (idx === -1) return;
+      const cust = state.customers[idx];
+
+      if (Number(cust.balance || 0) !== 0) {
+        alert("पहले पूरा बकाया ₹0 करें, उसके बाद ही खाता हटाया जा सकेगा।");
+        return;
+      }
+
+      const ok = confirm(`${cust.name} का हिसाब चुकता हो चुका है। क्या आप वाकई इनका खाता हटाना चाहते हैं?`);
+      if (!ok) return;
+
+      state.customers.splice(idx, 1);
+      activeCustomerId = null;
+      saveState();
+      closeModal("customerDetailModal");
+    });
 
     function showEntryForm(type) {
       activeEntryType = type;
@@ -997,6 +1025,13 @@
         alert("कृपया सही रकम लिखें।");
         return;
       }
+
+      const currentBal = Number(cust.balance || 0);
+      if (activeEntryType === "payment" && amt > currentBal) {
+        alert(`जमा रकम वर्तमान बकाया (${formatRupees(currentBal)}) से ज़्यादा नहीं हो सकती।`);
+        return;
+      }
+
       cust.transactions = cust.transactions || [];
       cust.transactions.unshift({
         id: "t_" + Date.now(),
@@ -1006,9 +1041,9 @@
         date: new Date().toISOString()
       });
       if (activeEntryType === "credit") {
-        cust.balance = Number(cust.balance || 0) + amt;
+        cust.balance = currentBal + amt;
       } else {
-        cust.balance = Number(cust.balance || 0) - amt;
+        cust.balance = Math.max(0, currentBal - amt);
       }
       saveState();
       openCustomerDetail(cust.id);
